@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/water")
+@RequestMapping("/water")
 @RequiredArgsConstructor
 public class WaterController {
 

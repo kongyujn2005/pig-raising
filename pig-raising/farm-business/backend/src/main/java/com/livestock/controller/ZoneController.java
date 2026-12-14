@@ -11,7 +11,7 @@ import javax.validation.Valid;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/zone")
+@RequestMapping("/zone")
 @RequiredArgsConstructor
 public class ZoneController {
 

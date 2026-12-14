@@ -11,7 +11,7 @@ import javax.validation.Valid;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/barn")
+@RequestMapping("/barn")
 @RequiredArgsConstructor
 public class BarnController {
 

@@ -15,7 +15,7 @@ import java.util.Map;
  * 品类字典：三大分类 × 养殖/种植品种 × 配套传感器
  */
 @RestController
-@RequestMapping("/api/dict")
+@RequestMapping("/dict")
 public class DictController {
 
     @GetMapping("/categories")

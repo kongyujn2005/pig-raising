@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/livestock")
+@RequestMapping("/livestock")
 @RequiredArgsConstructor
 public class LivestockController {
 

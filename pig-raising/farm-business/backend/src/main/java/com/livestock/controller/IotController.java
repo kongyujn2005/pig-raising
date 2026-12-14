@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/iot")
+@RequestMapping("/iot")
 @RequiredArgsConstructor
 public class IotController {
 
