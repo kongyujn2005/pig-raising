@@ -1,0 +1,29 @@
+# 数据统计与报表分析子系统 —— 后端配置（端口 8105，库 stat_report，Redis db5）
+server:
+  port: 8105
+  servlet:
+    # 所有接口统一挂 /api 前缀，前端访问 http://localhost:8105/api/xxx
+    context-path: /api
+
+spring:
+  application:
+    name: stat-report-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: 'jdbc:mysql://localhost:3306/stat_report?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true'
+    # 按本机 MySQL 实际账号修改用户名 / 密码；本机未安装 MySQL 时启动会连接失败，属预期
+    username: root
+    password: root
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+mybatis-plus:
+  configuration:
+    # 开启下划线转驼峰：stat_date -> statDate
+    map-underscore-to-camel-case: true
+    # 控制台打印执行的 SQL，便于课程设计调试，上线可去掉
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
