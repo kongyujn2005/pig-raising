@@ -1,4 +1,4 @@
-# 预警告警与工单处置子系统 —— 后端配置（端口 8102，库 alert_workorder，Redis db2）
+# 预警告警与工单处置子系统 —— 后端配置（端口 8102，库 alert_workorder）
 server:
   port: 8102
   servlet:
@@ -10,24 +10,33 @@ spring:
     name: alert-workorder-backend
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: 'jdbc:mysql://localhost:3306/alert_workorder?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true'
-    # 按本机 MySQL 实际账号修改用户名 / 密码；本机未安装 MySQL 时启动会连接失败，属预期
+    url: jdbc:mysql://localhost:3306/alert_workorder?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    # 按本机 MySQL 实际账号修改用户名 / 密码；本机密码不同时用 --spring.datasource.password=<本机密码> 覆盖启动
     username: root
     password: root
-  redis:
-    database: 2
-    host: localhost
-    port: 6379
   jackson:
-    time-zone: Asia/Shanghai
     date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
 
 mybatis-plus:
   configuration:
-    # 开启下划线转驼峰：condition_desc -> conditionDesc
     map-underscore-to-camel-case: true
-    # 控制台打印执行的 SQL，便于课程设计调试，上线可去掉
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   global-config:
+    banner: false
     db-config:
       id-type: auto
+
+warning:
+  # 同一规则、同一圈舍的未关闭告警在该时间内不重复产生
+  repeat-minutes: 30
+  # 达到该等级（3严重 / 4紧急）自动创建预警工单
+  auto-order-level: 3
+  simulator:
+    # 是否开启后台模拟设备定时上报
+    enabled: false
+    interval-seconds: 15
+
+logging:
+  level:
+    com.smartfarm.warning: info
