@@ -9,7 +9,12 @@ function classicScriptTag(isBuild) {
     enforce: 'post',
     transformIndexHtml(html) {
       if (!isBuild) return html
-      return html.replace(/<script type="module" crossorigin/g, '<script')
+      const classic = html.replace(/<script type="module" crossorigin/g, '<script')
+      // 经典脚本不再具有 module 的延迟执行特性，若留在 head 会在 #app 解析前执行导致 mount 失败，
+      // 因此把入口脚本移到 body 末尾
+      const entry = classic.match(/<script src="[^"]+"><\/script>/)
+      if (!entry) return classic
+      return classic.replace(entry[0], '').replace('</body>', `  ${entry[0]}\n</body>`)
     }
   }
 }
