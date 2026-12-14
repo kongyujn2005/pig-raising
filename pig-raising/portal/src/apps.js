@@ -55,11 +55,11 @@ export const apps = [
   {
     name: 'device-control',
     title: '设备监控与联动控制',
-    url: '',
+    url: 'http://localhost:3103',
     port: 3103,
     backendPort: 8103,
     db: 'device_control',
-    enabled: false,
+    enabled: true,
     modules: [
       '自动调控联动',
       '联动策略配置',
