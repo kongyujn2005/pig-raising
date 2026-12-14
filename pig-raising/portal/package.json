@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "生猪养殖综合管理平台统一微前端基座（全组唯一对外前端入口）",
+  "description": "智慧养殖环境监控与预警系统统一微前端基座（全组唯一对外前端入口）",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

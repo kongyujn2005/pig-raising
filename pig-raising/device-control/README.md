@@ -10,7 +10,7 @@
 | 前端端口 | 3103 |
 | 后端端口 | 8103 |
 | MySQL 库名 | device_control |
-| 负责人 | 待指定 |
+| 负责人 | 刘志怡（@Liu-zhiyi-sys） |
 | 接入状态 | 待接入（`portal/src/apps.js` 中 `enabled: false`） |
 
 ## 目录约定

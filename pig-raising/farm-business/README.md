@@ -10,7 +10,7 @@
 | 前端端口 | 3104 |
 | 后端端口 | 8104 |
 | MySQL 库名 | farm_business |
-| 负责人 | 待指定 |
+| 负责人 | 李程辉（@lichenghui2005） |
 | 接入状态 | 待接入（`portal/src/apps.js` 中 `enabled: false`） |
 
 ## 目录约定

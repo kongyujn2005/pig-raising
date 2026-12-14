@@ -11,7 +11,7 @@
 | 后端端口 | 8106 |
 | MySQL 库名 | system_base |
 | Redis | 共用实例 `localhost:6379`，db `5` |
-| 负责人 | 待指定 |
+| 负责人 | 孔昱瑾（@kongyujn2005） |
 | 接入状态 | 待接入（`portal/src/apps.js` 中 `enabled: false`，url 待填 http://localhost:3106） |
 
 ## 目录约定

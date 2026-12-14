@@ -126,7 +126,7 @@ export const logs = [
 
 // 系统基础配置
 export const configs = [
-  { id: 1, configKey: 'platform_name', configName: '平台名称', configValue: '生猪养殖综合管理平台', valueType: '文本', description: '显示在浏览器标题、基座顶栏与登录页', editable: 1, updatedBy: '王建军', updatedAt: '2026-12-10 10:00:00' },
+  { id: 1, configKey: 'platform_name', configName: '平台名称', configValue: '智慧养殖环境监控与预警系统', valueType: '文本', description: '显示在浏览器标题、基座顶栏与登录页', editable: 1, updatedBy: '王建军', updatedAt: '2026-12-10 10:00:00' },
   { id: 2, configKey: 'barn_limit', configName: '栏舍数量上限', configValue: '24', valueType: '数字', description: '超过上限后养殖业务子系统不允许新建栏舍', editable: 1, updatedBy: '王建军', updatedAt: '2026-12-10 10:00:00' },
   { id: 3, configKey: 'data_retention_days', configName: '数据保留天数', configValue: '180', valueType: '数字', description: '环境采集与操作日志的保留天数，超期由定时任务清理', editable: 1, updatedBy: '张伟', updatedAt: '2026-12-11 09:15:00' },
   { id: 4, configKey: 'alarm_sms_enabled', configName: '告警短信开关', configValue: 'true', valueType: '开关', description: '关闭后告警仅推送站内消息，不再发短信', editable: 1, updatedBy: '张伟', updatedAt: '2026-12-14 09:02:13' },

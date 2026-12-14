@@ -4,7 +4,7 @@
       <div class="brand">
         <div class="brand__mark">猪</div>
         <div class="brand__text">
-          <h1 class="brand__title">生猪养殖综合管理平台</h1>
+          <h1 class="brand__title">智慧养殖环境监控与预警系统</h1>
           <p class="brand__subtitle">统一前端入口 · 基座端口 3000</p>
         </div>
       </div>

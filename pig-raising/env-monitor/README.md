@@ -10,7 +10,7 @@
 | 前端端口 | 3101 |
 | 后端端口 | 8101 |
 | MySQL 库名 | env_monitor |
-| 负责人 | 陶玮（@cantebiopsicosocial-pixel） |
+| 负责人 | 刘杞（@yuan123-12） |
 | 接入状态 | 已接入（`portal/src/apps.js` 中 `enabled: true`，url 为 http://localhost:3101） |
 
 ## 目录约定

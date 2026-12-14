@@ -10,7 +10,7 @@
 | 前端端口 | 3105 |
 | 后端端口 | 8105 |
 | MySQL 库名 | stat_report |
-| 负责人 | 待指定 |
+| 负责人 | 陶玮（@cantebiopsicosocial-pixel） |
 | 接入状态 | 待接入（`portal/src/apps.js` 中 `enabled: false`） |
 
 ## 目录约定

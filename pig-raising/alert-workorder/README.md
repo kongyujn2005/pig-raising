@@ -10,7 +10,7 @@
 | 前端端口 | 3102 |
 | 后端端口 | 8102 |
 | MySQL 库名 | alert_workorder |
-| 负责人 | 刘杞（@yuan123-12） |
+| 负责人 | 尹俊皓（@kama-beep） |
 | 接入状态 | 待接入（待组长在 `portal/src/apps.js` 中置 `enabled: true`） |
 
 ## 目录约定

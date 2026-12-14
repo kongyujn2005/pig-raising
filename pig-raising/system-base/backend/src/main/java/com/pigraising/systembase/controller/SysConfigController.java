@@ -34,7 +34,7 @@ public class SysConfigController {
     }
 
     /**
-     * 批量保存配置，请求体 [{"id":1,"configValue":"生猪养殖综合管理平台"},{"id":4,"configValue":"false"}]
+     * 批量保存配置，请求体 [{"id":1,"configValue":"智慧养殖环境监控与预警系统"},{"id":4,"configValue":"false"}]
      */
     @PutMapping
     public Result<Map<String, Object>> updateBatch(@RequestBody List<ConfigUpdateRequest> requests) {

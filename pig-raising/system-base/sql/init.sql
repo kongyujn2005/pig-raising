@@ -123,7 +123,7 @@ CREATE TABLE `sys_config` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='系统基础配置';
 
 INSERT INTO `sys_config` (`config_key`, `config_name`, `config_value`, `value_type`, `description`, `editable`, `updated_by`, `updated_at`) VALUES
-('platform_name',           '平台名称',           '生猪养殖综合管理平台', '文本', '显示在浏览器标题、基座顶栏与登录页',               1, '王建军', '2026-12-10 10:00:00'),
+('platform_name',           '平台名称',           '智慧养殖环境监控与预警系统', '文本', '显示在浏览器标题、基座顶栏与登录页',               1, '王建军', '2026-12-10 10:00:00'),
 ('barn_limit',              '栏舍数量上限',       '24',                   '数字', '超过上限后养殖业务子系统不允许新建栏舍',           1, '王建军', '2026-12-10 10:00:00'),
 ('data_retention_days',     '数据保留天数',       '180',                  '数字', '环境采集与操作日志的保留天数，超期由定时任务清理', 1, '张伟',   '2026-12-11 09:15:00'),
 ('alarm_sms_enabled',       '告警短信开关',       'true',                 '开关', '关闭后告警仅推送站内消息，不再发短信',             1, '张伟',   '2026-12-14 09:02:13'),
