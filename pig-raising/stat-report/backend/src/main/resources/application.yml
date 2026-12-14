@@ -1,0 +1,106 @@
+server:
+  # 按小组端口分配表：stat-report 后端固定 8105
+  port: 8105
+  servlet:
+    # 全组约定：后端统一 context-path 为 /api
+    context-path: /api
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: stat-report
+  # 默认走 MySQL（库名 stat_report，见 sql/init.sql）；本地无 MySQL 时可用 h2 profile 启动
+  profiles:
+    active: mysql
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      table-underline: true
+
+mes:
+  app:
+    name: 云铸智造执行系统
+    version: V1.0
+  jwt:
+    secret: yunzhu-mes-demo-secret-key-2026
+    expire-hours: 12
+  simulator:
+    # 设备数据采集模拟器：每 5 秒为每台设备写入一条采集数据，并随机产生报警
+    enabled: true
+    interval-ms: 5000
+    # 采集自动报工：每 30 秒为在制工单的首道未完成工序报工，保持看板数据鲜活
+    auto-report: true
+    auto-report-ms: 30000
+  storage:
+    # local：本地上传目录；minio：MinIO 对象存储
+    mode: local
+    local-path: ./uploads
+    minio:
+      endpoint: http://127.0.0.1:9000
+      access-key: minioadmin
+      secret-key: minioadmin
+      bucket: mes-file
+
+logging:
+  level:
+    root: warn
+    com.mes: info
+
+# ------------------------- MySQL 8（默认，库名 stat_report） -------------------------
+---
+spring:
+  config:
+    activate:
+      on-profile: mysql
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/stat_report?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    hikari:
+      maximum-pool-size: 10
+  sql:
+    init:
+      # 建库与初始化脚本见 sql/init.sql，手工执行一次即可，这里不自动初始化
+      mode: never
+
+# ------------------------- H2（无 MySQL 时的本地回退，演示用） -------------------------
+---
+spring:
+  config:
+    activate:
+      on-profile: h2
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:stat_report;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ''
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+      encoding: UTF-8
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
