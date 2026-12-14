@@ -1,0 +1,49 @@
+# 养殖业务管理子系统 —— 后端配置（端口 8104，库 farm_business，Redis db4）
+server:
+  port: 8104
+  servlet:
+    # 所有接口统一挂 /api 前缀，前端访问 http://localhost:8104/api/xxx
+    context-path: /api
+
+spring:
+  application:
+    name: farm-business-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/farm_business?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    # 本机 MySQL 密码与此处不一致时，启动用 --spring.datasource.password=xxx 覆盖，不要提交改过的密码
+    username: root
+    password: 12345678
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+      continue-on-error: true
+  redis:
+    database: 4
+    host: localhost
+    port: 6379
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+file:
+  upload-path: ./uploads
+
+logging:
+  level:
+    com.livestock: info
