@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  background: #f2f5f7;
+  color: #29323c;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 10px rgba(31, 56, 47, 0.05);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f382f;
+  margin-bottom: 14px;
+}
+
+.card-title::before {
+  content: '';
+  width: 4px;
+  height: 15px;
+  border-radius: 2px;
+  background: #2f9e6e;
+  margin-right: 8px;
+}
+
+.card-title span {
+  flex: 1;
+}
+
+.card-title .sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: #8a97a3;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.table-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.level-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 10px;
+  padding: 1px 9px;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.level-1 {
+  color: #3f7fdb;
+  background: #eaf2ff;
+}
+
+.level-2 {
+  color: #d99a12;
+  background: #fdf3dc;
+}
+
+.level-3 {
+  color: #e2662c;
+  background: #fdeade;
+}
+
+.level-4 {
+  color: #d63b3b;
+  background: #fde6e6;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.muted {
+  color: #8a97a3;
+  font-size: 12px;
+}
+
+.amount {
+  font-family: 'DIN Alternate', 'Arial Narrow', Arial, sans-serif;
+  font-weight: 700;
+}
+
+.el-button--primary {
+  --el-button-bg-color: #2f9e6e;
+  --el-button-border-color: #2f9e6e;
+  --el-button-hover-bg-color: #37b07d;
+  --el-button-hover-border-color: #37b07d;
+  --el-button-active-bg-color: #278a5f;
+  --el-button-active-border-color: #278a5f;
+}
+
+.el-switch.is-checked .el-switch__core {
+  background-color: #2f9e6e;
+  border-color: #2f9e6e;
+}
+
+.el-tag {
+  border-radius: 6px;
+}
+
+.el-table th.el-table__cell {
+  background: #f7f9fa !important;
+  color: #5b6b7a;
+  font-weight: 600;
+}

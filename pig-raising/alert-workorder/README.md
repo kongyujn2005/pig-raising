@@ -32,39 +32,27 @@
 
 | 模块 | 路由（子应用内） | 说明 |
 | --- | --- | --- |
-| 异常预警判定 | `#/anomaly-judge` | 判定规则表（指标/条件/持续时长/等级）、启用开关、立即执行判定并列出命中项 |
-| 告警等级划分 | `#/alarm-level` | 一般/较重/严重/紧急四级配置，可编辑颜色、响应时限、推送渠道、升级条件并保存 |
-| 多渠道告警推送 | `#/multi-push` | 站内消息/短信/邮件/企业微信飞书渠道卡片、启用开关、测试发送、推送记录表 |
-| 告警日志记录 | `#/alarm-log` | 告警日志表（时间/栏舍/指标/实测值/阈值/等级/状态）、时间与等级筛选、导出 CSV |
-| 预警工单创建 | `#/workorder-create` | 由来源告警生成工单的表单（栏舍/问题描述/优先级/期望完成时间）与最近创建工单表 |
-| 工单分派流转 | `#/workorder-dispatch` | 待分派工单表、分派弹窗（处理人 + 完成时限）、`el-timeline` 流转记录 |
-| 工单闭环处置 | `#/workorder-close` | 处理中工单表、处置弹窗（处置措施/结果/耗时）、闭环后状态变更与提示 |
+| 运行总览 | `#/dashboard` | 今日告警、待处置、待分派、工单闭环率等统计卡片，告警趋势、等级分布、圈舍排名与最近告警 |
+| 实时监测 | `#/monitor` | 各圈舍设备最新数据与正常/偏高/偏低状态，支持模拟上报触发「采集→判定→告警→建单」链路 |
+| 预警规则 | `#/rules` | 指标正常上下限、超限比例分级阈值，全局与圈舍专属规则的新增、修改、启停与删除 |
+| 告警中心 | `#/alarms` | 告警分页筛选（等级/状态/圈舍/关键词/时间）、告警详情、忽略、转工单与推送记录 |
+| 工单处置 | `#/orders` | 工单分页与详情、分派、处置、验收（驳回退回 / 通过闭环并关闭关联告警）与流转时间线 |
+| 推送与配置 | `#/settings` | 站内消息/短信/邮件/企业微信通道启停、推送日志重发、运维人员与圈舍基础数据 |
 
-当前前端使用演示数据：数据集中在本子系统 `frontend/src/mock/alert.js`，数据访问层为 `frontend/src/api/alert.js`，页面只依赖 api 层方法；联调时按其中的 TODO 注释改为 `request.get/post(...)` 即可，页面无需改动。
+前端已与后端联调，数据统一经 `frontend/src/api/index.js`（axios，`baseURL: '/api'`）访问本子系统后端与 MySQL `alert_workorder` 库，页面中不再使用 mock 数据。
 
 ## 接口说明
 
-前端统一以 `/api` 为前缀请求（vite 代理到 8102），下表为前端方法与其对应的后端接口（后端实现见 `backend/README.md`）：
+前端统一以 `/api` 为前缀请求（vite 代理到 `http://localhost:8102`），主要接口如下：
 
-| 前端方法 | 后端接口 | 说明 |
-| --- | --- | --- |
-| `fetchJudgeRules` | `GET /api/alarm/rules` | 判定规则列表，`PUT /api/alarm/rules/{id}/toggle` 启停 |
-| `runJudge` | `GET /api/alarm/judge` | 执行一次判定，返回命中规则数组（实测值暂用后端固定样本） |
-| `fetchAlarmLevels` | `GET /api/alarm/levels` | 告警等级列表（按 `sortNo` 升序） |
-| `saveAlarmLevels` | `PUT /api/alarm/levels/{id}` | 逐个保存颜色、响应时限、升级条件 |
-| `fetchPushChannels` | `GET /api/push/channels` | 推送渠道及启停状态，`PUT /api/push/channels/{id}/toggle` 启停 |
-| `testSendChannel` | `POST /api/push/channels/{id}/test` | 渠道测试发送（当前仅刷新推送时间，不接真实网关） |
-| `fetchPushRecords` | 待后端补充 | 推送记录表，暂用前端演示数据 |
-| `fetchAlarmLogs` | `GET /api/alarm/logs?level&beginTime&endTime&pageNum&pageSize` | 告警日志分页，返回 `{total, rows}` |
-| `fetchAlarmSources` | `GET /api/alarm/logs?status=未处理` | 建单可选来源告警（按后端日志状态过滤） |
-| `fetchRecentWorkorders` | `GET /api/workorders` | 工单列表，可带 `status` 过滤 |
-| `createWorkorder` | `POST /api/workorders` | 由告警创建工单（`barn`、`description` 必填） |
-| `fetchDispatchOrders` | `GET /api/workorders?status=待分派` | 待分派工单 |
-| `fetchHandlers` | 待后端补充 | 处理人列表，暂用前端演示数据（后端 `assignee` 为字符串） |
-| `fetchFlowRecords` | `GET /api/workorders/{id}/flows` | 工单流转记录，按时间正序 |
-| `assignWorkorder` | `PUT /api/workorders/{id}/dispatch` | 分派，body `{assignee, deadline}` |
-| `fetchProcessingOrders` | `GET /api/workorders?status=处理中` | 处理中工单 |
-| `closeWorkorder` | `PUT /api/workorders/{id}/close` | 闭环，body `{remark, result}` |
+| 模块 | 接口 |
+| --- | --- |
+| 运行总览 | `GET /api/dashboard/overview`、`/alarm-trend`、`/level-distribution`、`/barn-ranking`、`/order-status` |
+| 实时监测 | `GET /api/sensor/latest`、`/sensor/devices`、`/sensor/data`；`POST /api/sensor/report`、`/sensor/simulate` |
+| 预警规则 | `GET/POST /api/rules`；`PUT /api/rules/{id}`、`/rules/{id}/toggle`；`DELETE /api/rules/{id}` |
+| 告警中心 | `GET /api/alarms`、`/alarms/{id}`；`POST /api/alarms/{id}/ignore`、`/alarms/{id}/order` |
+| 工单处置 | `GET /api/orders`、`/orders/{id}`；`POST /api/orders/from-alarm`、`/orders/{id}/assign`、`/handle`、`/accept` |
+| 推送与配置 | `GET /api/push/channels`、`/push/logs`；`PUT /api/push/channels/{id}`；`POST /api/push/logs/{id}/resend`；`GET /api/base/staff`、`/base/barns` |
 
 ## 接入基座
 
