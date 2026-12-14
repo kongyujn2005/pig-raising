@@ -73,11 +73,11 @@ export const apps = [
   {
     name: 'farm-business',
     title: '养殖业务管理',
-    url: '',
+    url: 'http://localhost:3104',
     port: 3104,
     backendPort: 8104,
     db: 'farm_business',
-    enabled: false,
+    enabled: true,
     modules: [
       '养殖栏舍管理',
       '栏舍分区管理',
@@ -91,11 +91,11 @@ export const apps = [
   {
     name: 'stat-report',
     title: '数据统计与报表分析',
-    url: '',
+    url: 'http://localhost:3105',
     port: 3105,
     backendPort: 8105,
     db: 'stat_report',
-    enabled: false,
+    enabled: true,
     modules: [
       '数据查询导出',
       '统计分析报表',
