@@ -1,55 +1,57 @@
-// 数据访问层：页面只依赖这里的方法名，后端就绪后只需把实现换成 request.get/post
-// 当前返回演示数据，保证前端可独立运行、可被基座直接加载
-import * as mock from '../mock/env'
+// 统一数据访问层：前端页面不直接写死后端地址，统一走 /api 前缀
+// · 独立运行（3101）：由 vite proxy 把 /api 转发到 8101
+// · 嵌入基座（3000）：由基座代理转发
+// · 后端未启动时接口请求超时，页面自动回退到内置演示数据（window.DATA）
+const TIMEOUT = 2500
 
-const delay = (data) => new Promise((resolve) => setTimeout(() => resolve(data), 160))
-
-export function fetchSensors() {
-  // TODO 接入后端：return request.get('/sensors')
-  return delay([...mock.sensors])
-}
-
-export function fetchCollectTasks() {
-  // TODO 接入后端：return request.get('/collect/tasks')
-  return delay([...mock.collectTasks])
-}
-
-export function fetchCleanRules() {
-  // TODO 接入后端：return request.get('/clean/rules')
-  return delay([...mock.cleanRules])
-}
-
-export function fetchRealtimeMetrics() {
-  // TODO 接入后端：return request.get('/data/realtime')
-  const jitter = (base, span) => Number((base + (Math.random() - 0.5) * span).toFixed(1))
-  return delay(
-    mock.realtimeMetrics.map((item) => ({
-      ...item,
-      value: item.key === 'co2' || item.key === 'light' ? Math.round(jitter(item.value, item.value * 0.05)) : jitter(item.value, 1.2)
-    }))
-  )
-}
-
-export function fetchRealtimeRows() {
-  // TODO 接入后端：return request.get('/data/realtime/rows')
-  return delay([...mock.realtimeRows])
-}
-
-export function fetchThresholds() {
-  // TODO 接入后端：return request.get('/thresholds')
-  return delay([...mock.thresholds])
-}
-
-export function fetchTemplates() {
-  // TODO 接入后端：return request.get('/threshold/templates')
-  return delay([...mock.templates])
-}
-
-export function fetchHistory(query) {
-  // TODO 接入后端：return request.get('/data/history', { params: query })
-  const rows = mock.historyRows.filter((row) => {
-    if (query.sensorCode && row.sensorCode !== query.sensorCode) return false
-    return true
+function timeout(ms) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => reject(new Error('timeout')), ms)
   })
-  return delay({ total: rows.length, rows })
 }
+
+async function get(url) {
+  const response = await Promise.race([
+    fetch(url, { headers: { Accept: 'application/json' } }),
+    timeout(TIMEOUT)
+  ])
+  if (!response.ok) {
+    throw new Error('HTTP ' + response.status)
+  }
+  const body = await response.json()
+  if (body.code !== 0) {
+    throw new Error(body.message || '业务失败')
+  }
+  return body.data
+}
+
+async function safeGet(url) {
+  try {
+    return await get(url)
+  } catch (error) {
+    console.warn('[env-monitor] 接口暂不可用，回退演示数据:', url, error.message)
+    return null
+  }
+}
+
+/**
+ * 预取七模块数据并挂到 window.API_DATA（键与视图层约定一致）：
+ * gateways / sensors / tasks / cleanRules / realtime / thresholds / templates / history
+ * 全部失败时 API_DATA 中对应键为 null，视图层回退 window.DATA 静态演示数据。
+ */
+export async function preloadApiData() {
+  const [gateways, sensors, tasks, cleanRules, realtime, thresholds, templates, history] =
+    await Promise.all([
+      safeGet('/api/gateway/list'),
+      safeGet('/api/sensor/list'),
+      safeGet('/api/collect/tasks'),
+      safeGet('/api/clean/rules'),
+      safeGet('/api/env/realtime'),
+      safeGet('/api/threshold/list'),
+      safeGet('/api/threshold/templates'),
+      safeGet('/api/env/history?barn=A1&hours=24')
+    ])
+  return { gateways, sensors, tasks, cleanRules, realtime, thresholds, templates, history }
+}
+
+export default { preloadApiData }
