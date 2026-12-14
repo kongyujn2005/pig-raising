@@ -1,0 +1,28 @@
+server:
+  port: 8103  # 设备模块后端固定端口，不得修改
+  servlet:
+    context-path: /api  # 全项目统一接口前缀，配合前端代理与基座接入
+
+spring:
+  application:
+    name: device-control
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      write-dates-as-timestamps: false
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/device_control?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: root  # 保持项目默认密码，本地密码不同请用启动参数覆盖，禁止提交修改后的密码
+
+logging:
+  level:
+    com.teamproject.monitor: INFO
+    org.springframework.web: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
+
+simulation:
+  tick-seconds: 2
