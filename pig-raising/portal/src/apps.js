@@ -19,11 +19,11 @@ export const apps = [
   {
     name: 'env-monitor',
     title: '环境感知与数据采集',
-    url: '',
+    url: 'http://localhost:3101',
     port: 3101,
     backendPort: 8101,
     db: 'env_monitor',
-    enabled: false,
+    enabled: true,
     modules: [
       '传感器通信对接',
       '环境数据采集',

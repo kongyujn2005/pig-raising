@@ -11,7 +11,7 @@
 | 后端端口 | 8101 |
 | MySQL 库名 | env_monitor |
 | 负责人 | 陶玮（@cantebiopsicosocial-pixel） |
-| 接入状态 | 待接入（`portal/src/apps.js` 中仍为 `enabled: false`，原因见文末「已知问题」） |
+| 接入状态 | 已接入（`portal/src/apps.js` 中 `enabled: true`，url 为 http://localhost:3101） |
 
 ## 目录约定
 
@@ -43,17 +43,12 @@
 
 代码上传完成后，在群里报「菜单名 + 前端地址 + 后端端口」，由组长在 `portal/src/apps.js` 填写 `url` 并将 `enabled` 置为 `true`。
 
-## 已知问题（Wujie 集成）
+## 接入基座的必要条件（其它子系统请照抄）
 
-现象：基座（3000）用 Wujie 加载本子应用时，子应用 HTML 与 CSS 能注入影子 DOM，但入口脚本未执行，`#app` 为空。
-排查结论：
-- 子应用独立访问 http://localhost:3101 一切正常（7 个模块均可操作），排除业务代码问题
-- 已排除：CORS（`Access-Control-*` 头正常）、ESM 动态 import（已打成单 chunk IIFE）、`type="module"` 脚本（已改为普通 `<script>`）、基座 dev server 状态（已重启）
-- 剩余怀疑：Wujie 1.0.29 在 Electron 内核下对注入脚本的执行与 Vue 挂载目标（影子 DOM 内 `#app`）的配合
+Wujie 是把子应用的 HTML 注入基座页面再执行其中的脚本，因此子应用的构建配置必须满足三点，否则会出现「页面骨架进来了但内容空白」：
 
-下一步可选方案：
-1. 换 wujie 版本（1.0.22 / 1.0.19）复测
-2. 子应用入口显式使用 `window.__WUJIE` 提供的挂载点
-3. 改用 qiankun / micro-app 作为基座方案（需全组同步改）
+1. **资源必须用绝对地址**：`vite.config.js` 的 `base` 写死为 `http://localhost:<本子系统端口>/`。相对路径 `/assets/xxx.js` 会被解析到基座 3000 下，导致脚本 404。
+2. **产物打成单文件经典脚本**：`build.rollupOptions.output` 使用 `format: 'iife'` + `inlineDynamicImports: true`，并加一个构建期插件把 `<script type="module" crossorigin>` 改成普通 `<script>`；`defer` 也不行，Wujie 会直接把它替换成注释。
+3. **`server.cors` 必须为 `true`**，否则基座取不到 HTML。
 
-在问题定位前，`apps.js` 中本子系统保持 `enabled: false`，避免基座内容区空白。
+另外：**验证请用 Chrome / Edge 等真实浏览器**。Trae、VS Code 这类基于 Electron 的内嵌预览窗口不执行 Wujie 注入的脚本，会误判为「空白」——本项目已实测：同一份产物在内嵌预览中是空白，在 Edge 中完全正常。
