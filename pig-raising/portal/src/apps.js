@@ -107,11 +107,11 @@ export const apps = [
   {
     name: 'system-base',
     title: '系统基础支撑',
-    url: '',
+    url: 'http://localhost:3106',
     port: 3106,
     backendPort: 8106,
     db: 'system_base',
-    enabled: false,
+    enabled: true,
     modules: [
       '人员权限管理',
       '角色定义管理',
