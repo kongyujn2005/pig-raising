@@ -21,7 +21,7 @@ export default defineConfig(({ command }) => {
     plugins: [vue(), classicScriptTag(isBuild)],
     // 开发态必须用绝对地址：Wujie 把子应用 HTML 注入到基座页面，
     // 相对路径会去基座（3000）下找 /src/main.js 而导致加载失败
-    base: isBuild ? '/' : 'http://localhost:3101/',
+    base: 'http://localhost:3101/',
     server: {
       port: 3101,
       strictPort: true,
