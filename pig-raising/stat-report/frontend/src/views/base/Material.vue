@@ -1,7 +1,7 @@
 <template>
   <CrudPage
     title="物料管理"
-    api="/api/material"
+    api="/material"
     :columns="columns"
     :fields="fields"
     :search-fields="searchFields"

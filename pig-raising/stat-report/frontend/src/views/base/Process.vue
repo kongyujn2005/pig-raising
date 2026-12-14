@@ -1,7 +1,7 @@
 <template>
   <CrudPage
     title="工序管理"
-    api="/api/process"
+    api="/process"
     :columns="columns"
     :fields="fields"
     :search-fields="searchFields"

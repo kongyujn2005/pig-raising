@@ -1,7 +1,7 @@
 <template>
   <CrudPage
     title="车间管理"
-    api="/api/workshop"
+    api="/workshop"
     :columns="columns"
     :fields="fields"
     :search-fields="searchFields"

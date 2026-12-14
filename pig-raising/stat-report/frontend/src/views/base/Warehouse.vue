@@ -1,7 +1,7 @@
 <template>
   <CrudPage
     title="仓库管理"
-    api="/api/warehouse"
+    api="/warehouse"
     :columns="columns"
     :fields="fields"
     :search-fields="searchFields"

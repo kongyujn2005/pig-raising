@@ -2,7 +2,7 @@
   <CrudPage
     ref="crudRef"
     title="销售订单"
-    api="/api/sales-order"
+    api="/sales-order"
     :columns="columns"
     :fields="fields"
     :search-fields="searchFields"

@@ -1,7 +1,7 @@
 <template>
   <CrudPage
     title="产线管理"
-    api="/api/line"
+    api="/line"
     :columns="columns"
     :fields="fields"
     :search-fields="searchFields"

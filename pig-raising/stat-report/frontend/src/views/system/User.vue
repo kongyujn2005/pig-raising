@@ -1,7 +1,7 @@
 <template>
   <CrudPage
     title="用户管理"
-    api="/api/user"
+    api="/user"
     :columns="columns"
     :fields="fields"
     :search-fields="searchFields"

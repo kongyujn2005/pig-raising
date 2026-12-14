@@ -1,7 +1,7 @@
 <template>
   <CrudPage
     title="设备台账"
-    api="/api/device"
+    api="/device"
     :columns="columns"
     :fields="fields"
     :search-fields="searchFields"

@@ -1,7 +1,7 @@
 <template>
   <CrudPage
     title="工艺路线"
-    api="/api/route"
+    api="/route"
     :columns="columns"
     :fields="fields"
     :search-fields="searchFields"
