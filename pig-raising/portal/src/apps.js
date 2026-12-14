@@ -37,11 +37,11 @@ export const apps = [
   {
     name: 'alert-workorder',
     title: '预警告警与工单处置',
-    url: '',
+    url: 'http://localhost:3102',
     port: 3102,
     backendPort: 8102,
     db: 'alert_workorder',
-    enabled: false,
+    enabled: true,
     modules: [
       '异常预警判定',
       '告警等级划分',
