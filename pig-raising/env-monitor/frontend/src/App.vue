@@ -1,119 +1,87 @@
 <template>
-  <el-container class="shell">
-    <el-header class="shell__header" height="52px">
-      <div class="shell__brand">
-        <span class="shell__dot"></span>
-        <span>环境感知与数据采集</span>
-        <el-tag size="small" type="success" effect="plain">env-monitor</el-tag>
-      </div>
-      <div class="shell__meta">
-        <span>前端 3101</span>
-        <el-divider direction="vertical" />
-        <span>后端 8101</span>
-        <el-divider direction="vertical" />
-        <span>库 env_monitor</span>
-      </div>
-    </el-header>
-    <el-container class="shell__body">
-      <el-aside width="188px" class="shell__aside">
-        <el-menu :default-active="activePath" router class="shell__menu">
-          <el-menu-item v-for="item in MODULES" :key="item.key" :index="item.path">
-            {{ item.title }}
-          </el-menu-item>
-        </el-menu>
-      </el-aside>
-      <el-main class="shell__main">
-        <router-view />
-      </el-main>
-    </el-container>
-  </el-container>
+  <!-- 原型宿主容器：登录页 + 应用框架由原型模块渲染 -->
+  <div ref="host" class="prototype-host"></div>
 </template>
 
-<script setup>
-import { computed, onBeforeUnmount, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+<script>
+import shell from './prototype/shell.js'
 import { MODULES } from './modules'
+import { preloadApiData } from './api/env'
 
-const route = useRoute()
-const router = useRouter()
+// 基座二级菜单中文模块名 → 子应用内部视图 key
+const TITLE_TO_VIEW = {}
+MODULES.forEach((item) => { TITLE_TO_VIEW[item.title] = item.view })
 
-const activePath = computed(() => route.path)
+// 兼容演示版的 hash 深链：#/sensor-link 等 → 内部视图
+const PATH_TO_VIEW = {}
+MODULES.forEach((item) => { PATH_TO_VIEW[item.path] = item.view })
 
-// 基座点击二级菜单时通过 props 下发模块名，这里把中文模块名映射到本子应用路由
-function syncFromBase() {
-  const props = window.$wujie && window.$wujie.props
-  const moduleName = props && props.module
-  if (!moduleName) return
-  const target = MODULES.find((item) => item.title === moduleName)
-  if (target && route.path !== target.path) {
-    router.replace(target.path)
+export default {
+  name: 'App',
+  mounted() {
+    // 注入原型页面外壳并启动原型应用
+    this.$refs.host.innerHTML = shell
+    window.App.init()
+
+    const wujie = window.$wujie
+    const embedded = !!(wujie && wujie.props)
+
+    // 深链兼容：地址带 #/realtime 等演示版路由时直接落到对应模块
+    const hash = window.location.hash || ''
+    const deepLink = PATH_TO_VIEW[hash.replace('#', '')]
+
+    if (embedded) {
+      // 基座内无需登录页，直接以演示账号进入
+      window.App.quickLogin('admin', '刘杞')
+      if (wujie.props.module && TITLE_TO_VIEW[wujie.props.module]) {
+        setTimeout(() => window.App.go(TITLE_TO_VIEW[wujie.props.module]), 800)
+      } else if (deepLink) {
+        setTimeout(() => window.App.go(deepLink), 800)
+      }
+    } else if (deepLink) {
+      // 独立运行也支持深链：登录后落到对应模块
+      setTimeout(() => window.App.go(deepLink), 900)
+    }
+
+    // 预取后端数据（超时自动回退内置演示数据），到达后刷新当前视图
+    preloadApiData().then((api) => {
+      window.API_DATA = api
+      const hasData = Object.keys(api).some((key) => api[key])
+      if (hasData && window.App.current) {
+        window.App.go(window.App.current())
+      }
+      if (embedded) {
+        this.startModuleSync()
+      }
+    })
+  },
+  beforeUnmount() {
+    if (this._syncTimer) clearInterval(this._syncTimer)
+  },
+  methods: {
+    // 基座点击二级菜单时通过 props.module 下发中文模块名。
+    // Wujie 保活模式下 props 更新不会触发组件重建，用轻量轮询感知；
+    // 只在基座下发的模块名发生变化时导航，避免覆盖用户在子应用内的手动切换。
+    startModuleSync() {
+      let lastModule = window.$wujie && window.$wujie.props ? window.$wujie.props.module : null
+      this._syncTimer = setInterval(() => {
+        const props = window.$wujie && window.$wujie.props
+        if (!props || !props.module) return
+        if (props.module === lastModule) return
+        lastModule = props.module
+        const view = TITLE_TO_VIEW[props.module]
+        if (view && window.App.current && window.App.current() !== view) {
+          window.App.go(view)
+        }
+      }, 400)
+    }
   }
 }
-
-// Wujie 保活模式下 props 更新不会触发组件重建，用轻量轮询感知基座下发的模块名
-let timer = null
-onMounted(() => {
-  syncFromBase()
-  timer = window.setInterval(syncFromBase, 400)
-})
-
-onBeforeUnmount(() => {
-  if (timer) window.clearInterval(timer)
-})
 </script>
 
 <style scoped>
-.shell {
-  height: 100%;
-}
-
-.shell__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
-  padding: 0 20px;
-}
-
-.shell__brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.shell__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #2f9e6d;
-}
-
-.shell__meta {
-  font-size: 12px;
-  color: #6b7280;
-  display: flex;
-  align-items: center;
-}
-
-.shell__body {
-  height: calc(100% - 52px);
-}
-
-.shell__aside {
-  background: #ffffff;
-  border-right: 1px solid #e5e7eb;
-}
-
-.shell__menu {
-  border-right: none;
-}
-
-.shell__main {
-  padding: 0;
-  background: #f5f7fa;
-  overflow: auto;
+.prototype-host {
+  width: 100%;
+  height: 100vh;
 }
 </style>
