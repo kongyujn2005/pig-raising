@@ -44,7 +44,7 @@
             v-if="!currentApp"
             icon="info"
             title="请选择左侧子系统"
-            sub-title="基座已就绪，六个子系统当前均为待接入状态"
+            sub-title="基座已就绪，六个子系统均已接入，请从左侧选择"
           >
             <template #extra>
               <span class="stage__tip">接入流程见 docs/接入基座指南.md</span>
