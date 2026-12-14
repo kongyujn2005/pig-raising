@@ -21,8 +21,30 @@
 
 ## 启动方式
 
-- 后端启动方式：待补充
-- 前端启动方式：待补充（前端端口固定 3103）
+### 后端（端口 8103，接口前缀 /api）
+
+```bash
+cd backend
+mvn -DskipTests package
+java -jar target/farm-device-monitor-1.0.0.jar
+```
+
+- 数据库名固定 `device_control`，建库脚本见 `sql/init.sql`
+- 本机 MySQL 密码与配置不一致时，用启动参数覆盖，不要提交改过的密码：
+  `java -jar target/farm-device-monitor-1.0.0.jar --spring.datasource.password=<本机密码>`
+- 运行期环境数据由内置模拟引擎生成，未安装 MySQL 时接口仍可正常演示
+
+### 前端（端口 3103）
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+- 开发地址：http://localhost:3103/
+- 统一通过 `/api` 代理到后端 8103
+- 构建产物为 IIFE 经典脚本，供基座 Wujie 加载；提交前执行 `npm run build` 自检
 
 ## 接入基座
 
