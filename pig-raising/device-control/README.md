@@ -11,7 +11,7 @@
 | 后端端口 | 8103 |
 | MySQL 库名 | device_control |
 | 负责人 | 刘志怡（@Liu-zhiyi-sys） |
-| 接入状态 | 待接入（`portal/src/apps.js` 中 `enabled: false`） |
+| 接入状态 | 已接入（`portal/src/apps.js` 中 `enabled: true`） |
 
 ## 目录约定
 
@@ -29,6 +29,7 @@ mvn -DskipTests package
 java -jar target/farm-device-monitor-1.0.0.jar
 ```
 
+- 需要 **JDK 21 及以上**（Spring Boot 3.5），本机默认 JDK 若是 11，构建与启动前先切换 `JAVA_HOME`
 - 数据库名固定 `device_control`，建库脚本见 `sql/init.sql`
 - 本机 MySQL 密码与配置不一致时，用启动参数覆盖，不要提交改过的密码：
   `java -jar target/farm-device-monitor-1.0.0.jar --spring.datasource.password=<本机密码>`

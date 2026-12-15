@@ -3,11 +3,11 @@
 -- 数据库：alert_workorder  MySQL 8+
 -- ============================================================
 DROP DATABASE IF EXISTS alert_workorder;
-CREATE DATABASE alert_workorder DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS alert_workorder DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE alert_workorder;
 
 -- 1. 圈舍
-CREATE TABLE barn (
+CREATE TABLE IF NOT EXISTS barn (
   id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
   barn_code VARCHAR(32) NOT NULL COMMENT '圈舍编号',
   barn_name VARCHAR(64) NOT NULL COMMENT '圈舍名称',
@@ -17,7 +17,7 @@ CREATE TABLE barn (
 ) COMMENT '养殖圈舍';
 
 -- 2. 传感器设备
-CREATE TABLE sensor_device (
+CREATE TABLE IF NOT EXISTS sensor_device (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   device_code VARCHAR(32) NOT NULL UNIQUE COMMENT '设备编号',
   device_name VARCHAR(64) NOT NULL COMMENT '设备名称',
@@ -31,7 +31,7 @@ CREATE TABLE sensor_device (
 ) COMMENT '环境传感器设备';
 
 -- 3. 传感器上报数据（HTTP 接口接入的模拟设备数据）
-CREATE TABLE sensor_data (
+CREATE TABLE IF NOT EXISTS sensor_data (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   device_code VARCHAR(32) NOT NULL,
   barn_id BIGINT NOT NULL,
@@ -46,7 +46,7 @@ CREATE TABLE sensor_data (
 ) COMMENT '传感器采集数据';
 
 -- 4. 预警规则（含告警等级划分阈值）
-CREATE TABLE warn_rule (
+CREATE TABLE IF NOT EXISTS warn_rule (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   rule_name VARCHAR(64) NOT NULL COMMENT '规则名称',
   barn_id BIGINT COMMENT '适用圈舍，NULL 表示全部',
@@ -66,7 +66,7 @@ CREATE TABLE warn_rule (
 ) COMMENT '环境预警规则';
 
 -- 5. 告警记录
-CREATE TABLE alarm_record (
+CREATE TABLE IF NOT EXISTS alarm_record (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   alarm_no VARCHAR(32) NOT NULL UNIQUE COMMENT '告警编号',
   rule_id BIGINT NOT NULL,
@@ -91,7 +91,7 @@ CREATE TABLE alarm_record (
 ) COMMENT '预警告警记录';
 
 -- 6. 多渠道告警推送日志
-CREATE TABLE alarm_push_log (
+CREATE TABLE IF NOT EXISTS alarm_push_log (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   alarm_id BIGINT NOT NULL,
   alarm_no VARCHAR(32) NOT NULL,
@@ -106,7 +106,7 @@ CREATE TABLE alarm_push_log (
 ) COMMENT '告警推送日志';
 
 -- 7. 预警工单
-CREATE TABLE work_order (
+CREATE TABLE IF NOT EXISTS work_order (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   order_no VARCHAR(32) NOT NULL UNIQUE COMMENT '工单编号',
   alarm_id BIGINT,
@@ -132,7 +132,7 @@ CREATE TABLE work_order (
 ) COMMENT '预警处置工单';
 
 -- 8. 工单流转记录
-CREATE TABLE work_order_flow (
+CREATE TABLE IF NOT EXISTS work_order_flow (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   order_id BIGINT NOT NULL,
   action VARCHAR(32) NOT NULL COMMENT '动作',
@@ -145,7 +145,7 @@ CREATE TABLE work_order_flow (
 ) COMMENT '工单流转记录';
 
 -- 9. 运维人员
-CREATE TABLE sys_staff (
+CREATE TABLE IF NOT EXISTS sys_staff (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   staff_name VARCHAR(32) NOT NULL,
   phone VARCHAR(20),
@@ -157,7 +157,7 @@ CREATE TABLE sys_staff (
 ) COMMENT '运维人员';
 
 -- 10. 告警推送通道配置
-CREATE TABLE push_channel (
+CREATE TABLE IF NOT EXISTS push_channel (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   channel_code VARCHAR(16) NOT NULL UNIQUE COMMENT 'SITE/SMS/EMAIL/WEBHOOK',
   channel_name VARCHAR(32) NOT NULL,

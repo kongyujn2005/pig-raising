@@ -107,12 +107,12 @@ npm run dev          # http://localhost:3000
 
 | 子系统名 | 目录名 | 前端端口 | 后端端口 | 库名 | Redis db 号 | 负责人 | 接入状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 环境感知与数据采集 | env-monitor | 3101 | 8101 | env_monitor | 1 | 刘杞 | 已接入 |
-| 预警告警与工单处置 | alert-workorder | 3102 | 8102 | alert_workorder | 2 | 尹俊皓 | 已接入 |
-| 设备监控与联动控制 | device-control | 3103 | 8103 | device_control | 3 | 刘志怡 | 待接入 |
-| 养殖业务管理 | farm-business | 3104 | 8104 | farm_business | 4 | 李程辉 | 待接入 |
-| 数据统计与报表分析 | stat-report | 3105 | 8105 | stat_report | 5 | 陶玮 | 待接入 |
-| 系统基础支撑 | system-base | 3106 | 8106 | system_base | 6 | 孔昱瑾 | 已接入 |
+| 环境感知与数据采集 | env-monitor | 3101 | 8101 | env_monitor | 1 | 刘杞（@yuan123-12） | 已接入 |
+| 预警告警与工单处置 | alert-workorder | 3102 | 8102 | alert_workorder | 2 | 尹俊皓（@kama-beep） | 已接入 |
+| 设备监控与联动控制 | device-control | 3103 | 8103 | device_control | 3 | 刘志怡（@Liu-zhiyi-sys） | 已接入（需 JDK 21+） |
+| 养殖业务管理 | farm-business | 3104 | 8104 | farm_business | 4 | 李程辉（@lichenghui2005） | 已接入 |
+| 数据统计与报表分析 | stat-report | 3105 | 8105 | stat_report | 5 | 陶玮（@cantebiopsicosocial-pixel） | 已接入（部分页面为演示数据） |
+| 系统基础支撑 | system-base | 3106 | 8106 | system_base | 6 | 孔昱瑾（@kongyujn2005） | 已接入 |
 
 规则：基座固定 `3000`；前端 `3100` 段、后端 `8100` 段，编号错开且末两位对齐；MySQL 共用实例、各自建库；Redis 共用实例、不同 db 号（`db0` 保留给基座与公共缓存）。详见 [docs/端口分配表.md](./docs/端口分配表.md)。
 

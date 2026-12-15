@@ -1,0 +1,127 @@
+<mxfile host="app.diagrams.net" agent="Trae" version="24.0.0">
+  <diagram id="overall-usecase" name="系统总体用例图">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="智慧养殖环境监控与预警系统 · 系统总体用例图" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#12263f;" vertex="1" parent="1">
+          <mxGeometry x="327" y="10" width="1000" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="boundary" value="系统边界：智慧养殖环境监控与预警系统（统一微前端基座 · 38 个功能模块）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f7faf8;strokeColor=#2f9e6d;strokeWidth=2;verticalAlign=top;align=center;fontSize=14;fontStyle=1;fontColor=#1f6b4c;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="100" y="330" width="1520" height="330" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_env" value="环境感知与数据采集&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#5d6b7c&quot;&gt;7 个模块&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef7f2;strokeColor=#2f9e6d;fontSize=14;fontColor=#1f2d3d;" vertex="1" parent="1">
+          <mxGeometry x="150" y="440" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_alert" value="预警告警与工单处置&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#5d6b7c&quot;&gt;7 个模块&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fdf4ec;strokeColor=#d98b2b;fontSize=14;fontColor=#1f2d3d;" vertex="1" parent="1">
+          <mxGeometry x="410" y="440" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_device" value="设备监控与联动控制&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#5d6b7c&quot;&gt;7 个模块&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef3fb;strokeColor=#4472a8;fontSize=14;fontColor=#1f2d3d;" vertex="1" parent="1">
+          <mxGeometry x="670" y="440" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_farm" value="养殖业务管理&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#5d6b7c&quot;&gt;7 个模块&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f2f7ea;strokeColor=#6f9e2f;fontSize=14;fontColor=#1f2d3d;" vertex="1" parent="1">
+          <mxGeometry x="930" y="440" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_stat" value="数据统计与报表分析&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#5d6b7c&quot;&gt;5 个模块&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f0fa;strokeColor=#7a5fb0;fontSize=14;fontColor=#1f2d3d;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="440" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_sys" value="系统基础支撑&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#5d6b7c&quot;&gt;5 个模块&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f1f4f7;strokeColor=#5d6b7c;fontSize=14;fontColor=#1f2d3d;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="440" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="actor_admin" value="超级管理员&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#5d6b7c&quot;&gt;ADMIN&lt;/font&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#1f5f8f;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#1f2d3d;labelBackgroundColor=none;" vertex="1" parent="1">
+          <mxGeometry x="270" y="140" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_mgr" value="养殖场长&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#5d6b7c&quot;&gt;FARM_MGR&lt;/font&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#2f9e6d;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#1f2d3d;" vertex="1" parent="1">
+          <mxGeometry x="730" y="140" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_op" value="值班操作员&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#5d6b7c&quot;&gt;OPERATOR&lt;/font&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#d98b2b;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#1f2d3d;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="140" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_audit" value="审计专员&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#5d6b7c&quot;&gt;AUDITOR&lt;/font&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#7a5fb0;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#1f2d3d;" vertex="1" parent="1">
+          <mxGeometry x="505" y="860" width="30" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_admin_env" style="endArrow=none;html=1;strokeColor=#1f5f8f;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="actor_admin" target="uc_env">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_alert" style="endArrow=none;html=1;strokeColor=#1f5f8f;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="actor_admin" target="uc_alert">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_device" style="endArrow=none;html=1;strokeColor=#1f5f8f;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="actor_admin" target="uc_device">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_farm" style="endArrow=none;html=1;strokeColor=#1f5f8f;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="actor_admin" target="uc_farm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_stat" style="endArrow=none;html=1;strokeColor=#1f5f8f;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="actor_admin" target="uc_stat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_sys" style="endArrow=none;html=1;strokeColor=#1f5f8f;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="actor_admin" target="uc_sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_mgr_env" style="endArrow=none;html=1;strokeColor=#2f9e6d;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.65;entryY=0;" edge="1" parent="1" source="actor_mgr" target="uc_env">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mgr_alert" style="endArrow=none;html=1;strokeColor=#2f9e6d;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.65;entryY=0;" edge="1" parent="1" source="actor_mgr" target="uc_alert">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mgr_device" style="endArrow=none;html=1;strokeColor=#2f9e6d;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.65;entryY=0;" edge="1" parent="1" source="actor_mgr" target="uc_device">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mgr_farm" style="endArrow=none;html=1;strokeColor=#2f9e6d;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.65;entryY=0;" edge="1" parent="1" source="actor_mgr" target="uc_farm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mgr_stat" style="endArrow=none;html=1;strokeColor=#2f9e6d;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.65;entryY=0;" edge="1" parent="1" source="actor_mgr" target="uc_stat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mgr_sys" style="endArrow=none;html=1;strokeColor=#2f9e6d;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="actor_mgr" target="uc_sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_op_env" style="endArrow=none;html=1;strokeColor=#d98b2b;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.8;entryY=0;" edge="1" parent="1" source="actor_op" target="uc_env">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_op_alert" style="endArrow=none;html=1;strokeColor=#d98b2b;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.8;entryY=0;" edge="1" parent="1" source="actor_op" target="uc_alert">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_op_device" style="endArrow=none;html=1;strokeColor=#d98b2b;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.8;entryY=0;" edge="1" parent="1" source="actor_op" target="uc_device">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_op_farm" style="endArrow=none;html=1;strokeColor=#d98b2b;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.8;entryY=0;" edge="1" parent="1" source="actor_op" target="uc_farm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_audit_sys" style="endArrow=none;html=1;strokeColor=#7a5fb0;strokeWidth=1.5;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="actor_audit" target="uc_sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_audit_stat" style="endArrow=none;html=1;strokeColor=#7a5fb0;strokeWidth=1.5;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="actor_audit" target="uc_stat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend_box" value="图例" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6dde6;verticalAlign=top;align=left;fontSize=12;fontStyle=1;fontColor=#1f2d3d;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="700" width="430" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_admin" value="超级管理员：全部 6 个子系统（全权限）" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#1f2d3d;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="726" width="410" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_mgr" value="养殖场长：全部 6 个子系统（无角色写权限）" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#1f2d3d;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="750" width="410" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_op" value="值班操作员：环境、告警、设备、养殖（操作类）" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#1f2d3d;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="774" width="410" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_audit" value="审计专员：系统基础、报表（只读 + 日志导出）" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#1f2d3d;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="798" width="410" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_note" value="说明：连线表示角色可访问的子系统；子系统内部模块见各子系统用例图。" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#8a97a3;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="826" width="430" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

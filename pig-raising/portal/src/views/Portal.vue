@@ -10,6 +10,7 @@
       </div>
       <div class="header-extra">
         <el-tag v-if="currentModule" size="small" type="primary" effect="plain">{{ currentModule }}</el-tag>
+        <el-button class="header-extra__btn" size="small" plain @click="router.push('/overview')">系统总览</el-button>
         <span class="header-extra__hint">全组唯一对外前端入口</span>
       </div>
     </el-header>
