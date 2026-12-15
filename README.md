@@ -7,6 +7,7 @@
 ```
 pig-raising/
 ├── portal/            # 微前端基座（Vue3 + Vite + Element Plus + vue-router + wujie-vue3）
+├── sql/               # 统一初始化脚本 init-all.sql / init-all.cmd（六库一键建库）
 ├── docs/              # 协作规范文档
 │   ├── 端口分配表.md
 │   ├── 接入基座指南.md
@@ -24,10 +25,17 @@ pig-raising/
 ## 快速开始
 
 ```bash
+# 1. 一键建库：建齐 6 个库、46 张表与演示数据（可重复执行）
+#    Windows：pig-raising\sql\init-all.cmd          默认 root 密码 123456
+#    其他平台：mysql -uroot -p123456 < pig-raising/sql/init-all.sql
+
+# 2. 启动统一入口
 cd pig-raising/portal
 npm install
 npm run dev        # http://localhost:3000
 ```
+
+各子系统可单独运行：进入 `<子系统>/backend` 执行 `mvn spring-boot:run`，进入 `<子系统>/frontend` 执行 `npm install && npm run dev`，端口见下表。数据库初始化细节见 [pig-raising/sql/init-all.sql](pig-raising/sql/init-all.sql) 头部注释与 [pig-raising/README.md](pig-raising/README.md) 第五节。
 
 ## 端口与库分配
 

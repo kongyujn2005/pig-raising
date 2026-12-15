@@ -60,6 +60,10 @@ pig-raising/
 │   ├── 接入基座指南.md          子系统接入的四步流程与自检清单
 │   └── 组员上传指引.md          克隆地址、目录地址、上传三步与 PR 链接
 │
+├── sql/                         统一初始化脚本（跨子系统，非某个组员私有）
+│   ├── init-all.sql             六库一键建库 + 导入演示数据，可重复执行
+│   └── init-all.cmd             Windows 一键入口（自动定位 mysql.exe）
+│
 ├── portal/                      微前端基座
 │   ├── index.html
 │   ├── package.json
@@ -81,17 +85,28 @@ pig-raising/
 
 ## 五、启动顺序
 
-1. **基础设施**：启动共用的 MySQL 与 Redis 实例；按各子系统 `sql/init.sql` 建库建表。
-2. **子系统后端**：各组员启动自己的后端服务（`8101`–`8106`，按分配表）。
-3. **子系统前端**：各组员启动自己的前端（`3101`–`3106`），`vite.config.js` 的 `server` 需带 `cors: true`。
-4. **基座**：最后启动基座，作为全组统一访问入口。
+1. **基础设施**：启动共用的 MySQL 与 Redis 实例。
+2. **一键建库**：执行统一初始化脚本，一次建齐 6 个库、46 张表与演示数据（可重复执行，重跑只重置演示数据）。
+3. **子系统后端**：各组员启动自己的后端服务（`8101`–`8106`，按分配表）。
+4. **子系统前端**：各组员启动自己的前端（`3101`–`3106`），`vite.config.js` 的 `server` 需带 `cors: true`。
+5. **基座**：最后启动基座，作为全组统一访问入口。
 
 ```bash
+# 一键建库（Windows，默认 root 密码 123456；换密码：init-all.cmd 你的密码）
+pig-raising\sql\init-all.cmd
+
+# 一键建库（macOS / Linux，或任意平台有 mysql 客户端时）
+mysql -uroot -p123456 --default-character-set=utf8mb4 < pig-raising/sql/init-all.sql
+
 # 基座启动
 cd pig-raising/portal
 npm install
 npm run dev          # http://localhost:3000
 ```
+
+建库脚本说明：`sql/init-all.sql` 由六个子系统的 `sql/init.sql` 按固定顺序拼接而成，脚本末尾会输出每库的表数量与数据行数用于自检；本机 MySQL 密码不是 `123456` 时，用 `pig-raising\sql\init-all.cmd <密码>` 或 `mysql -uroot -p < init-all.sql` 指定。各子系统仍可单独执行自己的 `sql/init.sql` 建库。
+
+后端启动时若 `application.yml` 中的密码与本机不一致，用 `--spring.datasource.password=<本机密码>` 覆盖，不要提交改过密码的配置。
 
 子系统未启动时基座依然可以打开，菜单照常展示，仅该子系统内容区提示未接入或未启动，因此基座可以随时先行启动调试。
 
