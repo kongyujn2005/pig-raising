@@ -3,7 +3,7 @@
     <div class="card">
       <div class="card-title">
         <span>多渠道告警推送</span>
-        <span class="sub">启用的通道将在告警产生时同步推送</span>
+        <span class="sub">启用的通道将在告警达到最低触发等级时同步推送</span>
       </div>
       <div class="channel-grid">
         <div v-for="channel in channels" :key="channel.id" class="channel-card" :class="{ disabled: channel.enabled === 0 }">
@@ -20,11 +20,17 @@
           <div class="channel-receiver">
             <span class="receiver-label">接收方</span>
             <el-input v-model="channel.receiver" size="small" placeholder="接收人 / 手机号 / 邮箱 / Webhook 地址" />
-            <el-button size="small" text type="primary" @click="saveReceiver(channel)">保存</el-button>
+          </div>
+          <div class="channel-level">
+            <span class="receiver-label">最低触发等级</span>
+            <el-select v-model="channel.minLevel" size="small" style="flex: 1">
+              <el-option v-for="(name, level) in levelNames" :key="level" :label="name" :value="Number(level)" />
+            </el-select>
+            <el-button size="small" text type="primary" @click="saveChannel(channel)">保存</el-button>
           </div>
           <div class="channel-foot">
             <span class="channel-code">{{ channel.channelCode }}</span>
-            <span class="muted">更新时间 {{ formatTime(channel.updateTime) }}</span>
+            <span class="muted">{{ levelNames[channel.minLevel || 1] }}及以上 · {{ formatTime(channel.updateTime) }}</span>
           </div>
         </div>
       </div>
@@ -106,7 +112,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { getChannels, getPushLogs, getStaff, resendPush, updateChannel } from '../api'
-import { formatTime } from '../utils/format'
+import { formatTime, levelNames } from '../utils/format'
 
 const channels = ref([])
 const staffList = ref([])
@@ -139,9 +145,9 @@ const toggleChannel = async (channel, value) => {
   }
 }
 
-const saveReceiver = async (channel) => {
-  await updateChannel(channel.id, { receiver: channel.receiver })
-  ElMessage.success('接收方已更新')
+const saveChannel = async (channel) => {
+  await updateChannel(channel.id, { receiver: channel.receiver, minLevel: channel.minLevel })
+  ElMessage.success('通道配置已更新')
   loadChannels()
 }
 
@@ -242,6 +248,13 @@ onMounted(async () => {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px dashed #eef2f4;
+}
+
+.channel-level {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 .receiver-label {
