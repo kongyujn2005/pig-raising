@@ -30,9 +30,12 @@ public class AlarmPushService {
      * 按已启用的通道推送告警，并记录推送日志
      */
     public List<AlarmPushLog> push(AlarmRecord alarm) {
+        // 分级推送：仅选择已启用且最低触发等级不高于当前告警等级的通道
         List<PushChannel> channels = channelMapper.selectList(
                 new LambdaQueryWrapper<PushChannel>()
                         .eq(PushChannel::getEnabled, 1)
+                        .and(w -> w.isNull(PushChannel::getMinLevel)
+                                .or().le(PushChannel::getMinLevel, alarm.getAlarmLevel()))
                         .orderByAsc(PushChannel::getId));
         List<AlarmPushLog> logs = new ArrayList<>();
         for (PushChannel channel : channels) {
