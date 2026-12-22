@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS warn_rule (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   rule_name VARCHAR(64) NOT NULL COMMENT '规则名称',
   barn_id BIGINT COMMENT '适用圈舍，NULL 表示全部',
+  livestock_type VARCHAR(32) COMMENT '适用养殖分类，NULL 表示全部分类',
   metric VARCHAR(32) NOT NULL COMMENT '监测指标',
   metric_name VARCHAR(32) NOT NULL,
   unit VARCHAR(16),
@@ -187,15 +188,15 @@ INSERT INTO sensor_device (device_code, device_name, barn_id, metric, metric_nam
 ('DEV-B03-N01', '3号鸡舍氨气传感器', 3, 'nh3', '氨气浓度', 'ppm', 1),
 ('DEV-B03-L01', '3号鸡舍光照传感器', 3, 'light', '光照强度', 'lux', 1);
 
-INSERT INTO warn_rule (rule_name, barn_id, metric, metric_name, unit, warn_min, warn_max, grade_minor_ratio, grade_major_ratio, grade_critical_ratio, enabled, remark) VALUES
-('1号育肥舍空气温度预警', 1, 'temperature', '空气温度', '℃', 16.00, 28.00, 10.00, 25.00, 50.00, 1, '育肥猪适宜温度 16~28℃'),
-('2号产房舍空气温度预警', 2, 'temperature', '空气温度', '℃', 18.00, 30.00, 10.00, 20.00, 40.00, 1, '产房温度要求更高'),
-('圈舍空气湿度预警', NULL, 'humidity', '空气湿度', '%RH', 40.00, 80.00, 10.00, 25.00, 50.00, 1, '湿度过高易滋生病菌'),
-('圈舍氨气浓度预警', NULL, 'nh3', '氨气浓度', 'ppm', 0.00, 20.00, 20.00, 50.00, 100.00, 1, '氨气超标影响畜禽呼吸道'),
-('圈舍二氧化碳浓度预警', NULL, 'co2', '二氧化碳浓度', 'ppm', 0.00, 1500.00, 10.00, 25.00, 50.00, 1, NULL),
-('圈舍饮水PH预警', NULL, 'ph', '饮水PH', '', 6.50, 8.50, 5.00, 10.00, 20.00, 1, '饮水PH适宜区间 6.5~8.5'),
-('圈舍饮水温度预警', NULL, 'water_temp', '饮水温度', '℃', 10.00, 22.00, 10.00, 25.00, 50.00, 1, NULL),
-('鸡舍光照强度预警', 3, 'light', '光照强度', 'lux', 10.00, 40.00, 25.00, 60.00, 120.00, 0, '蛋鸡光照管理，默认停用');
+INSERT INTO warn_rule (rule_name, barn_id, livestock_type, metric, metric_name, unit, warn_min, warn_max, grade_minor_ratio, grade_major_ratio, grade_critical_ratio, enabled, remark) VALUES
+('1号育肥舍空气温度预警', 1, '生猪育肥', 'temperature', '空气温度', '℃', 16.00, 28.00, 10.00, 25.00, 50.00, 1, '育肥猪适宜温度 16~28℃'),
+('2号产房舍空气温度预警', 2, '母猪产房', 'temperature', '空气温度', '℃', 18.00, 30.00, 10.00, 20.00, 40.00, 1, '产房温度要求更高'),
+('圈舍空气湿度预警', NULL, NULL, 'humidity', '空气湿度', '%RH', 40.00, 80.00, 10.00, 25.00, 50.00, 1, '湿度过高易滋生病菌'),
+('圈舍氨气浓度预警', NULL, NULL, 'nh3', '氨气浓度', 'ppm', 0.00, 20.00, 20.00, 50.00, 100.00, 1, '氨气超标影响畜禽呼吸道'),
+('圈舍二氧化碳浓度预警', NULL, NULL, 'co2', '二氧化碳浓度', 'ppm', 0.00, 1500.00, 10.00, 25.00, 50.00, 1, NULL),
+('圈舍饮水PH预警', NULL, NULL, 'ph', '饮水PH', '', 6.50, 8.50, 5.00, 10.00, 20.00, 1, '饮水PH适宜区间 6.5~8.5'),
+('圈舍饮水温度预警', NULL, NULL, 'water_temp', '饮水温度', '℃', 10.00, 22.00, 10.00, 25.00, 50.00, 1, NULL),
+('鸡舍光照强度预警', 3, '蛋鸡养殖', 'light', '光照强度', 'lux', 10.00, 40.00, 25.00, 60.00, 120.00, 0, '蛋鸡光照管理，默认停用');
 
 INSERT INTO sys_staff (staff_name, phone, email, role, dept, status) VALUES
 ('尹俊皓', '15776330571', '18388246992@163.com', '系统管理员', '智慧养殖信息中心', 1),
