@@ -54,6 +54,12 @@ public class PushController {
         if (dto.getReceiver() != null) {
             channel.setReceiver(dto.getReceiver());
         }
+        if (dto.getMinLevel() != null) {
+            if (dto.getMinLevel() < 1 || dto.getMinLevel() > 4) {
+                throw new BusinessException("最低触发告警等级必须在 1~4 之间");
+            }
+            channel.setMinLevel(dto.getMinLevel());
+        }
         channelMapper.updateById(channel);
         return Result.success(channel);
     }
