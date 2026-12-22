@@ -19,6 +19,8 @@ public class WarnRule {
     private Long id;
     private String ruleName;
     private Long barnId;
+    /** 适用养殖分类，NULL 表示全部分类 */
+    private String livestockType;
     private String metric;
     private String metricName;
     private String unit;

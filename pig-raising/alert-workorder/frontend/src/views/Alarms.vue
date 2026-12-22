@@ -105,6 +105,12 @@
             {{ formatTime(detail.alarm.alarmTime, true) }}
           </el-descriptions-item>
           <el-descriptions-item label="告警描述" :span="2">{{ detail.alarm.alarmContent }}</el-descriptions-item>
+          <el-descriptions-item v-if="detail.alarm.status === 3" label="忽略原因" :span="2">
+            {{ detail.alarm.ignoreReason || '-' }}
+          </el-descriptions-item>
+          <el-descriptions-item v-if="detail.alarm.status === 3" label="忽略操作人" :span="2">
+            {{ detail.alarm.ignoreOperator || '-' }}
+          </el-descriptions-item>
         </el-descriptions>
 
         <div class="sub-title">多渠道推送记录</div>
@@ -226,12 +232,13 @@ const toOrder = async (row) => {
 }
 
 const ignore = async (row) => {
-  const { value } = await ElMessageBox.prompt('请填写忽略原因（选填）', '忽略告警', {
+  const { value } = await ElMessageBox.prompt('请填写忽略原因（必填）', '忽略告警', {
     confirmButtonText: '确认忽略',
     cancelButtonText: '取消',
-    inputPlaceholder: '如：设备短时抖动，已核实'
+    inputPlaceholder: '如：设备短时抖动，已核实',
+    inputValidator: (val) => (val && val.trim() ? true : '请填写忽略原因')
   })
-  await ignoreAlarm(row.id, { remark: value || '', operator: '尹俊皓' })
+  await ignoreAlarm(row.id, { remark: value.trim(), operator: '尹俊皓' })
   ElMessage.success('告警已忽略')
   load()
 }

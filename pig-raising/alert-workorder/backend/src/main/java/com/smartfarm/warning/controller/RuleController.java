@@ -1,10 +1,13 @@
 package com.smartfarm.warning.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.smartfarm.warning.common.BusinessException;
 import com.smartfarm.warning.common.PageResult;
 import com.smartfarm.warning.common.Result;
+import com.smartfarm.warning.entity.Barn;
 import com.smartfarm.warning.entity.WarnRule;
+import com.smartfarm.warning.mapper.BarnMapper;
 import com.smartfarm.warning.mapper.WarnRuleMapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
@@ -30,15 +33,19 @@ import java.util.List;
 public class RuleController {
 
     private final WarnRuleMapper ruleMapper;
+    private final BarnMapper barnMapper;
 
     @GetMapping
     public Result<PageResult<WarnRule>> page(@RequestParam(defaultValue = "1") long page,
                                              @RequestParam(defaultValue = "10") long size,
                                              @RequestParam(required = false) String keyword,
-                                             @RequestParam(required = false) Integer enabled) {
+                                             @RequestParam(required = false) Integer enabled,
+                                             @RequestParam(required = false) String livestockType) {
         Page<WarnRule> p = ruleMapper.selectPage(new Page<>(page, size),
                 new LambdaQueryWrapper<WarnRule>()
                         .eq(enabled != null, WarnRule::getEnabled, enabled)
+                        .eq(livestockType != null && !livestockType.isEmpty(),
+                                WarnRule::getLivestockType, livestockType)
                         .and(keyword != null && !keyword.isEmpty(), w -> w
                                 .like(WarnRule::getRuleName, keyword)
                                 .or().like(WarnRule::getMetricName, keyword))
@@ -72,6 +79,18 @@ public class RuleController {
         rule.setId(id);
         rule.setCreateTime(exists.getCreateTime());
         ruleMapper.updateById(rule);
+        // updateById 默认忽略 null 字段，这里显式处理“全部圈舍/全部分类”的清空
+        if (rule.getBarnId() == null || rule.getLivestockType() == null) {
+            LambdaUpdateWrapper<WarnRule> uw = new LambdaUpdateWrapper<WarnRule>()
+                    .eq(WarnRule::getId, id);
+            if (rule.getBarnId() == null) {
+                uw.set(WarnRule::getBarnId, null);
+            }
+            if (rule.getLivestockType() == null) {
+                uw.set(WarnRule::getLivestockType, null);
+            }
+            ruleMapper.update(null, uw);
+        }
         return Result.success(ruleMapper.selectById(id));
     }
 
@@ -98,6 +117,21 @@ public class RuleController {
         }
         if (rule.getMetric() == null || rule.getMetric().isEmpty()) {
             throw new BusinessException("监测指标不能为空");
+        }
+        if (rule.getLivestockType() != null) {
+            rule.setLivestockType(rule.getLivestockType().trim());
+            if (rule.getLivestockType().isEmpty()) {
+                rule.setLivestockType(null);
+            }
+        }
+        if (rule.getBarnId() != null) {
+            Barn barn = barnMapper.selectById(rule.getBarnId());
+            if (barn == null) {
+                throw new BusinessException("适用圈舍不存在");
+            }
+            if (rule.getLivestockType() != null && !rule.getLivestockType().equals(barn.getLivestockType())) {
+                throw new BusinessException("所选圈舍不属于该养殖分类");
+            }
         }
         BigDecimal min = rule.getWarnMin();
         BigDecimal max = rule.getWarnMax();

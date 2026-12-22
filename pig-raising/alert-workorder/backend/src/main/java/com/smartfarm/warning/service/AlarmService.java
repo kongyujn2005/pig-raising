@@ -71,7 +71,13 @@ public class AlarmService {
         if (alarm.getStatus() != null && alarm.getStatus() != 0) {
             throw new BusinessException("仅待处理告警可以忽略");
         }
+        if (dto == null || dto.getRemark() == null || dto.getRemark().trim().isEmpty()) {
+            throw new BusinessException("请填写忽略原因");
+        }
         alarm.setStatus(3);
+        alarm.setIgnoreReason(dto.getRemark().trim());
+        alarm.setIgnoreOperator(dto.getOperator() == null || dto.getOperator().trim().isEmpty()
+                ? "尹俊皓" : dto.getOperator().trim());
         alarm.setCloseTime(LocalDateTime.now());
         alarmMapper.updateById(alarm);
         return alarm;

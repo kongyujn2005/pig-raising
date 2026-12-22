@@ -12,6 +12,9 @@
       <div class="filter-bar">
         <el-input v-model="query.keyword" placeholder="搜索规则名称 / 指标" clearable style="width: 230px"
                   @keyup.enter="load(1)" @clear="load(1)" />
+        <el-select v-model="query.livestockType" placeholder="全部养殖分类" clearable style="width: 150px" @change="load(1)">
+          <el-option v-for="type in livestockTypes" :key="type" :label="type" :value="type" />
+        </el-select>
         <el-select v-model="query.enabled" placeholder="全部状态" clearable style="width: 130px" @change="load(1)">
           <el-option label="启用" :value="1" />
           <el-option label="停用" :value="0" />
@@ -22,6 +25,11 @@
 
       <el-table :data="rows" v-loading="loading">
         <el-table-column prop="ruleName" label="规则名称" min-width="190" />
+        <el-table-column label="养殖分类" width="110">
+          <template #default="{ row }">
+            <el-tag size="small" effect="plain">{{ row.livestockType || '全部分类' }}</el-tag>
+          </template>
+        </el-table-column>
         <el-table-column label="适用圈舍" width="130">
           <template #default="{ row }">
             {{ row.barnId ? barnName(row.barnId) : '全部圈舍' }}
@@ -67,9 +75,15 @@
         <el-form-item label="规则名称" prop="ruleName">
           <el-input v-model="form.ruleName" placeholder="如：1号育肥舍空气温度预警" />
         </el-form-item>
+        <el-form-item label="养殖分类">
+          <el-select v-model="form.livestockType" placeholder="全部分类" clearable style="width: 100%"
+                     @change="onLivestockTypeChange">
+            <el-option v-for="type in livestockTypes" :key="type" :label="type" :value="type" />
+          </el-select>
+        </el-form-item>
         <el-form-item label="适用圈舍">
-          <el-select v-model="form.barnId" placeholder="全部圈舍" clearable style="width: 100%">
-            <el-option v-for="barn in barns" :key="barn.id" :label="barn.barnName" :value="barn.id" />
+          <el-select v-model="form.barnId" :placeholder="form.livestockType ? '全部该分类圈舍' : '全部圈舍'" clearable style="width: 100%">
+            <el-option v-for="barn in barnOptions" :key="barn.id" :label="barn.barnName" :value="barn.id" />
           </el-select>
         </el-form-item>
         <el-form-item label="监测指标" prop="metric">
@@ -131,7 +145,7 @@
 </template>
 
 <script setup>
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { createRule, deleteRule, getBarns, getRules, toggleRule, updateRule } from '../api'
 import { formatNumber } from '../utils/format'
@@ -153,11 +167,12 @@ const loading = ref(false)
 const dialogVisible = ref(false)
 const saving = ref(false)
 const formRef = ref(null)
-const query = reactive({ page: 1, size: 10, keyword: '', enabled: null })
+const query = reactive({ page: 1, size: 10, keyword: '', enabled: null, livestockType: null })
 const form = reactive({
   id: null,
   ruleName: '',
   barnId: null,
+  livestockType: null,
   metric: '',
   metricName: '',
   unit: '',
@@ -173,6 +188,21 @@ const form = reactive({
 const rules = {
   ruleName: [{ required: true, message: '请输入规则名称', trigger: 'blur' }],
   metric: [{ required: true, message: '请选择监测指标', trigger: 'change' }]
+}
+
+const livestockTypes = computed(() => [...new Set(barns.value.map((b) => b.livestockType).filter(Boolean))])
+
+const barnOptions = computed(() => {
+  if (!form.livestockType) return barns.value
+  return barns.value.filter((b) => b.livestockType === form.livestockType)
+})
+
+const onLivestockTypeChange = (type) => {
+  if (!form.barnId) return
+  const barn = barns.value.find((b) => b.id === form.barnId)
+  if (type && barn && barn.livestockType !== type) {
+    form.barnId = null
+  }
 }
 
 const barnName = (id) => barns.value.find((item) => item.id === id)?.barnName || '-'
@@ -192,6 +222,7 @@ const load = async (page) => {
 const reset = () => {
   query.keyword = ''
   query.enabled = null
+  query.livestockType = null
   load(1)
 }
 
@@ -200,6 +231,7 @@ const openDialog = (row) => {
     id: null,
     ruleName: '',
     barnId: null,
+    livestockType: null,
     metric: '',
     metricName: '',
     unit: '',

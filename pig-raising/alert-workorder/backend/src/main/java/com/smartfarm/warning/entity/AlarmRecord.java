@@ -31,6 +31,8 @@ public class AlarmRecord {
     private Integer alarmLevel;
     private String alarmContent;
     private Integer status;
+    private String ignoreReason;
+    private String ignoreOperator;
     private LocalDateTime alarmTime;
     private LocalDateTime closeTime;
     private LocalDateTime createTime;

@@ -70,7 +70,8 @@ public class SensorService {
         dataMapper.insert(data);
 
         List<AlarmRecord> alarms = judgeService.judge(device, data,
-                barn == null ? null : barn.getBarnName());
+                barn == null ? null : barn.getBarnName(),
+                barn == null ? null : barn.getLivestockType());
 
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("data", data);
@@ -98,7 +99,9 @@ public class SensorService {
         List<AlarmRecord> allAlarms = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             SensorDevice device = selectDevice(devices, dto.getDeviceCode());
-            WarnRule rule = matchRule(rules, device);
+            Barn barn = barnMapper.selectById(device.getBarnId());
+            String livestockType = barn == null ? null : barn.getLivestockType();
+            WarnRule rule = matchRule(rules, device, livestockType);
             BigDecimal value = randomValue(rule);
             SensorData data = new SensorData();
             data.setDeviceCode(device.getDeviceCode());
@@ -110,9 +113,8 @@ public class SensorService {
             data.setCollectTime(LocalDateTime.now());
             dataMapper.insert(data);
 
-            Barn barn = barnMapper.selectById(device.getBarnId());
             List<AlarmRecord> alarms = judgeService.judge(device, data,
-                    barn == null ? null : barn.getBarnName());
+                    barn == null ? null : barn.getBarnName(), livestockType);
             allAlarms.addAll(alarms);
 
             Map<String, Object> report = new LinkedHashMap<>();
@@ -144,18 +146,19 @@ public class SensorService {
         Map<String, Map<String, Object>> latestMap = dataMapper.selectLatestByBarn(barnId).stream()
                 .collect(Collectors.toMap(m -> String.valueOf(m.get("device_code")), Function.identity(),
                         (a, b) -> a));
-        Map<Long, String> barnNames = barnMapper.selectList(null).stream()
-                .collect(Collectors.toMap(Barn::getId, Barn::getBarnName));
+        Map<Long, Barn> barnMap = barnMapper.selectList(null).stream()
+                .collect(Collectors.toMap(Barn::getId, Function.identity(), (a, b) -> a));
         List<WarnRule> rules = ruleMapper.selectList(new LambdaQueryWrapper<WarnRule>()
                 .eq(WarnRule::getEnabled, 1));
 
         List<Map<String, Object>> result = new ArrayList<>();
         for (SensorDevice device : devices) {
+            Barn barn = barnMap.get(device.getBarnId());
             Map<String, Object> row = new LinkedHashMap<>();
             row.put("deviceCode", device.getDeviceCode());
             row.put("deviceName", device.getDeviceName());
             row.put("barnId", device.getBarnId());
-            row.put("barnName", barnNames.getOrDefault(device.getBarnId(), ""));
+            row.put("barnName", barn == null ? "" : barn.getBarnName());
             row.put("metric", device.getMetric());
             row.put("metricName", device.getMetricName());
             row.put("unit", device.getUnit());
@@ -166,7 +169,7 @@ public class SensorService {
             row.put("value", value);
             row.put("collectTime", latest == null ? null : latest.get("collect_time"));
 
-            WarnRule rule = matchRule(rules, device);
+            WarnRule rule = matchRule(rules, device, barn == null ? null : barn.getLivestockType());
             row.put("warnMin", rule == null ? null : rule.getWarnMin());
             row.put("warnMax", rule == null ? null : rule.getWarnMax());
             String state = "暂无数据";
@@ -211,20 +214,33 @@ public class SensorService {
         return devices.get(ThreadLocalRandom.current().nextInt(devices.size()));
     }
 
-    private WarnRule matchRule(List<WarnRule> rules, SensorDevice device) {
-        WarnRule global = null;
+    private WarnRule matchRule(List<WarnRule> rules, SensorDevice device, String livestockType) {
+        WarnRule livestockRule = null;
+        WarnRule globalRule = null;
         for (WarnRule rule : rules) {
             if (!rule.getMetric().equals(device.getMetric())) {
+                continue;
+            }
+            boolean typeEmpty = rule.getLivestockType() == null || rule.getLivestockType().isEmpty();
+            boolean typeMatches = typeEmpty
+                    || (livestockType != null && rule.getLivestockType().equals(livestockType));
+            if (!typeMatches) {
                 continue;
             }
             if (rule.getBarnId() != null && rule.getBarnId().equals(device.getBarnId())) {
                 return rule;
             }
             if (rule.getBarnId() == null) {
-                global = rule;
+                if (!typeEmpty) {
+                    if (livestockRule == null) {
+                        livestockRule = rule;
+                    }
+                } else if (globalRule == null) {
+                    globalRule = rule;
+                }
             }
         }
-        return global;
+        return livestockRule != null ? livestockRule : globalRule;
     }
 
     private BigDecimal randomValue(WarnRule rule) {
