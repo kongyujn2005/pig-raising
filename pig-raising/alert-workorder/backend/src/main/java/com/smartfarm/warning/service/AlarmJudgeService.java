@@ -45,20 +45,55 @@ public class AlarmJudgeService {
     /**
      * 对一条采集数据进行规则判定，超出阈值则生成告警、推送并视等级自动建单
      */
-    public List<AlarmRecord> judge(SensorDevice device, SensorData data, String barnName) {
-        List<WarnRule> rules = ruleMapper.selectList(new LambdaQueryWrapper<WarnRule>()
+    public List<AlarmRecord> judge(SensorDevice device, SensorData data, String barnName, String livestockType) {
+        LambdaQueryWrapper<WarnRule> wrapper = new LambdaQueryWrapper<WarnRule>()
                 .eq(WarnRule::getEnabled, 1)
                 .eq(WarnRule::getMetric, data.getMetric())
-                .and(w -> w.isNull(WarnRule::getBarnId).or().eq(WarnRule::getBarnId, data.getBarnId()))
-                .orderByAsc(WarnRule::getBarnId));
+                .and(w -> w.isNull(WarnRule::getBarnId).or().eq(WarnRule::getBarnId, data.getBarnId()));
+        if (livestockType != null && !livestockType.isEmpty()) {
+            wrapper.and(w -> w.isNull(WarnRule::getLivestockType)
+                    .or().eq(WarnRule::getLivestockType, "")
+                    .or().eq(WarnRule::getLivestockType, livestockType));
+        }
+        List<WarnRule> rules = ruleMapper.selectList(wrapper);
         List<AlarmRecord> created = new ArrayList<>();
-        for (WarnRule rule : rules) {
+        WarnRule rule = pickRule(rules, data.getBarnId(), livestockType);
+        if (rule != null) {
             AlarmRecord alarm = judgeOne(rule, device, data, barnName);
             if (alarm != null) {
                 created.add(alarm);
             }
         }
         return created;
+    }
+
+    /**
+     * 规则匹配优先级：圈舍专属规则 > 养殖分类规则 > 全局规则
+     */
+    private WarnRule pickRule(List<WarnRule> rules, Long barnId, String livestockType) {
+        WarnRule livestockRule = null;
+        WarnRule globalRule = null;
+        for (WarnRule rule : rules) {
+            boolean typeEmpty = rule.getLivestockType() == null || rule.getLivestockType().isEmpty();
+            boolean typeMatches = typeEmpty
+                    || (livestockType != null && rule.getLivestockType().equals(livestockType));
+            if (!typeMatches) {
+                continue;
+            }
+            if (rule.getBarnId() != null && rule.getBarnId().equals(barnId)) {
+                return rule;
+            }
+            if (rule.getBarnId() == null) {
+                if (!typeEmpty) {
+                    if (livestockRule == null) {
+                        livestockRule = rule;
+                    }
+                } else if (globalRule == null) {
+                    globalRule = rule;
+                }
+            }
+        }
+        return livestockRule != null ? livestockRule : globalRule;
     }
 
     private AlarmRecord judgeOne(WarnRule rule, SensorDevice device, SensorData data, String barnName) {
