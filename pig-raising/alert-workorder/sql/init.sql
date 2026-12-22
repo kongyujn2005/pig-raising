@@ -82,6 +82,8 @@ CREATE TABLE IF NOT EXISTS alarm_record (
   alarm_level TINYINT NOT NULL COMMENT '1一般 2较重 3严重 4紧急',
   alarm_content VARCHAR(255) COMMENT '告警描述',
   status TINYINT NOT NULL DEFAULT 0 COMMENT '0待处理 1已转工单 2已关闭 3已忽略',
+  ignore_reason VARCHAR(255) COMMENT '忽略原因',
+  ignore_operator VARCHAR(32) COMMENT '忽略操作人',
   alarm_time DATETIME NOT NULL COMMENT '告警时间',
   close_time DATETIME,
   create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -163,6 +165,7 @@ CREATE TABLE IF NOT EXISTS push_channel (
   channel_name VARCHAR(32) NOT NULL,
   receiver VARCHAR(64) COMMENT '默认接收人/地址',
   enabled TINYINT NOT NULL DEFAULT 1 COMMENT '1启用 0停用',
+  min_level TINYINT NOT NULL DEFAULT 1 COMMENT '最低触发等级：1一般 2较重 3严重 4紧急',
   remark VARCHAR(255),
   update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) COMMENT '告警推送通道配置';
@@ -212,11 +215,11 @@ INSERT INTO sensor_data (device_code, barn_id, metric, metric_name, value, unit,
 ('DEV-B03-N01', 3, 'nh3', '氨气浓度', 11.30, 'ppm', DATE_SUB(NOW(), INTERVAL 3 MINUTE)),
 ('DEV-B03-L01', 3, 'light', '光照强度', 24.00, 'lux', DATE_SUB(NOW(), INTERVAL 2 MINUTE));
 
-INSERT INTO push_channel (channel_code, channel_name, receiver, enabled, remark) VALUES
-('SITE', '站内消息', '系统管理员', 1, '系统内部消息中心，默认开启'),
-('SMS', '短信通知', '15776330571', 1, '发送至值班管理员手机'),
-('EMAIL', '邮件通知', '18388246992@163.com', 1, '发送至运维邮箱'),
-('WEBHOOK', '企业微信机器人', 'https://qyapi.weixin.qq.com/robot/send', 0, '对接企业微信告警群，默认关闭');
+INSERT INTO push_channel (channel_code, channel_name, receiver, enabled, min_level, remark) VALUES
+('SITE', '站内消息', '系统管理员', 1, 1, '全等级推送，默认开启'),
+('SMS', '短信通知', '15776330571', 1, 2, '较重及以上等级推送至值班管理员手机'),
+('EMAIL', '邮件通知', '18388246992@163.com', 1, 3, '严重及以上等级发送至运维邮箱'),
+('WEBHOOK', '企业微信机器人', 'https://qyapi.weixin.qq.com/robot/send', 0, 3, '严重及以上等级推送至企业微信告警群，默认关闭');
 
 -- 历史演示数据：近 6 天告警
 INSERT INTO alarm_record (alarm_no, rule_id, barn_id, barn_name, device_code, metric, metric_name, actual_value, warn_min, warn_max, deviation_ratio, alarm_level, alarm_content, status, alarm_time, close_time, create_time) VALUES
